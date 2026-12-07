@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101d3d">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon.svg">
 <meta name="description" content="PM SHRI Kendriya Vidyalaya Ordnance Factory Medak Annual Day portal.">
 <title>Annual Day | PM SHRI KV OF Medak</title>
 <style>
@@ -24,7 +27,7 @@ footer{background:#0b1530;color:#dce3f0}.foot{max-width:1180px;margin:auto;paddi
 </head>
 <body>
 <div class="topline">Kendriya Vidyalaya Sangathan · Hyderabad Region</div>
-<header><nav class="nav"><a class="brand" href="#home"><span class="crest">✦</span><span>PM SHRI KENDRIYA VIDYALAYA<small>ORDNANCE FACTORY MEDAK · EDDUMAILARAM</small></span></a><button class="menu" id="menu" aria-label="Open navigation">☰</button><div class="links" id="links"><a href="#about">About</a><a href="#programme">Programme</a><a href="#highlights">Highlights</a><a href="#gallery">Gallery</a><button class="btn dark" id="loginBtn">Portal Login</button></div></nav></header>
+<header><nav class="nav"><a class="brand" href="#home"><span class="crest">✦</span><span>PM SHRI KENDRIYA VIDYALAYA<small>ORDNANCE FACTORY MEDAK · EDDUMAILARAM</small></span></a><button class="menu" id="menu" aria-label="Open navigation">☰</button><div class="links" id="links"><a href="#about">About</a><a href="#programme">Programme</a><a href="#highlights">Highlights</a><a href="#gallery">Gallery</a><button class="btn dark" id="loginBtn">Portal Login</button><button class="btn" id="installBtn" hidden>Install App</button></div></nav></header>
 <main id="home">
 <section class="hero"><div class="hero-inner"><div><div class="eyebrow">A celebration of learning, talent & togetherness</div><h1>Annual Day<br>Celebration</h1><p>Honouring achievement, creativity and the spirit of our Vidyalaya community at PM SHRI Kendriya Vidyalaya, Ordnance Factory Medak.</p><div class="hero-actions"><a class="btn" href="#programme">Explore the Celebration</a><a class="btn outline" href="#about">Discover Our Story</a></div></div><aside class="event-card"><div class="seal">✧</div><div class="eyebrow">One community · Many talents</div><h2>Celebrating every step forward</h2><p>A special occasion to recognise our students, teachers, families and the shared journey of our school.</p><div class="event-meta"><div><strong>Venue</strong>Vidyalaya Campus</div><div><strong>Event date</strong>To be announced</div></div></aside></div></section>
 <section id="about"><div class="wrap about-grid"><div><div class="section-head"><div class="eyebrow">Our celebration</div><h2>A stage for every story</h2><p>Annual Day brings the Vidyalaya together to celebrate the many dimensions of education — academic excellence, artistic expression, sportsmanship, service and character.</p></div><p>Through performances, presentations and recognition, we celebrate the dedication of our students and the guidance of teachers, families and the wider school community.</p><div class="stats"><div class="stat"><b>28 Years</b><small>School journey, as shared by the Vidyalaya</small></div><div class="stat"><b>One Team</b><small>Students, staff and families</small></div><div class="stat"><b>Many Talents</b><small>Learning beyond classrooms</small></div></div></div><div class="about-panel"><span>“Learning today.<br>Leading tomorrow.”</span><p>A celebration of growth, confidence and the values that unite our Vidyalaya.</p></div></div></section>
@@ -37,6 +40,10 @@ footer{background:#0b1530;color:#dce3f0}.foot{max-width:1180px;margin:auto;paddi
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-box"><button class="close" id="closeModal" aria-label="Close">×</button><h2 id="loginTitle">Portal access</h2><p>Secure sign-in is not configured yet. The login service will be enabled after the school’s Supabase project and role permissions are set up.</p><p><strong>No demo credentials are provided.</strong> Private student information will not be stored in this static website.</p><button class="btn dark" id="okModal">Close</button></div></div>
 <script>
 const menu=document.getElementById('menu'),links=document.getElementById('links'),modal=document.getElementById('loginModal');
+let installPrompt=null;const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false;});
+installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 menu.addEventListener('click',()=>links.classList.toggle('show'));
 document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('show')));
 document.getElementById('loginBtn').addEventListener('click',()=>modal.classList.add('open'));
